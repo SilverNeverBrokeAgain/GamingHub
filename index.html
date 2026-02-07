@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Game Hub</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4f4f4;
+}
+
+header{
+  background:white;
+  padding:15px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+h1{margin:0;}
+
+#searchBox{
+  margin-top:10px;
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+.card img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+}
+
+.card p{
+  text-align:center;
+  font-weight:bold;
+}
+
+button{
+  padding:10px 16px;
+  border:none;
+  border-radius:8px;
+  background:#111;
+  color:white;
+  cursor:pointer;
+  margin:15px;
+}
+
+iframe{
+  width:90%;
+  height:500px;
+  border:none;
+  border-radius:10px;
+}
+
+.page{ display:none; }
+.active{ display:block; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Game Hub</h1>
+<input id="searchBox" placeholder="Search games or codes...">
+</header>
+
+<!-- GAME PAGE -->
+<div id="gamesPage" class="page active">
+<div class="grid">
+
+<div class="card" onclick="notReady()">
+<img src="https://picsum.photos/300/200?random=1">
+<p>Zombie Attack</p>
+</div>
+
+<div class="card" onclick="notReady()">
+<img src="https://picsum.photos/300/200?random=2">
+<p>Space Arena</p>
+</div>
+
+<div class="card" onclick="openClickGame()">
+<img src="https://picsum.photos/300/200?random=3">
+<p>Click Frenzy (Works)</p>
+</div>
+
+<div class="card" onclick="notReady()">
+<img src="https://picsum.photos/300/200?random=4">
+<p>Racing Storm</p>
+</div>
+
+</div>
+</div>
+
+<!-- VIDEO LIBRARY PAGE -->
+<div id="videosPage" class="page">
+
+<button onclick="goGames()">← Back to Games</button>
+
+<div class="grid">
+
+<div class="card" onclick="playVideo('https://drive.google.com/file/d/1zljxj_Iw2e2IP4ERS4KFUCAGPTcPqq35/preview')">
+<img src="https://picsum.photos/300/200?random=11">
+<p>Video 1</p>
+</div>
+
+<div class="card" onclick="playVideo('https://drive.google.com/file/d/1vTzuc2e6tTJJAlRx9izv0eRkHLhCcXGv/preview')">
+<img src="https://picsum.photos/300/200?random=12">
+<p>Video 2</p>
+</div>
+
+<div class="card" onclick="playVideo('https://drive.google.com/file/d/1JGBeow4q-RdAN9tHkAdNfyCv9Wiq1qtD/preview')">
+<img src="https://picsum.photos/300/200?random=13">
+<p>Video 3</p>
+</div>
+
+</div>
+
+<div style="text-align:center;">
+<iframe id="videoFrame"></iframe>
+</div>
+
+</div>
+
+<!-- PASSWORD BOX -->
+<div id="passwordBox" class="page" style="text-align:center;padding:40px;">
+<h2>Enter Password</h2>
+<input type="password" id="passInput" style="padding:10px;width:250px;">
+<br>
+<button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- CLICK GAME -->
+<div id="clickGamePage" class="page" style="text-align:center;padding:40px;">
+<h2>Click Frenzy</h2>
+<p>Score: <span id="score">0</span></p>
+<button onclick="addScore()">CLICK</button>
+<br>
+<button onclick="goGames()">Close</button>
+</div>
+
+<script>
+let score=0;
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function notReady(){
+  alert("This game isn't available yet");
+}
+
+function openClickGame(){
+  showPage("clickGamePage");
+}
+
+function addScore(){
+  score++;
+  document.getElementById("score").innerText=score;
+}
+
+function goGames(){
+  showPage("gamesPage");
+  document.getElementById("videoFrame").src="";
+}
+
+document.getElementById("searchBox").addEventListener("keypress",function(e){
+  if(e.key==="Enter"){
+    if(this.value.trim().toUpperCase()==="GUC"){
+      showPage("passwordBox");
+    }
+  }
+});
+
+function checkPassword(){
+  if(document.getElementById("passInput").value==="imeaniguess"){
+    showPage("videosPage");
+  } else {
+    alert("Wrong password");
+  }
+}
+
+function playVideo(link){
+  document.getElementById("videoFrame").src=link;
+}
+</script>
+
+</body>
+</html>
